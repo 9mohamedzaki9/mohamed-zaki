@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Zaki Abdel Razek - Senior HSE Supervisor</title>
+<meta name="description" content="Senior HSE supervisor with over 15 years on construction and infrastructure projects across Egypt. Certificates and contact.">
+<style>
+  :root { --ink:#f2f0ec; --muted:#a39d94; --line:#2c2925; --bg:#000000; --card:#100f0e; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; line-height:1.55; }
+  .wrap { max-width:980px; margin:0 auto; padding:48px 20px 64px; background:var(--card); min-height:100vh; box-shadow:0 0 0 1px var(--line); }
+  .head { display:flex; gap:22px; align-items:flex-start; }
+  .photo { width:140px; height:175px; flex-shrink:0; border:1px solid #4a453d; border-radius:8px; object-fit:cover; display:block; }
+  h1 { font-family:Georgia,'Times New Roman',serif; font-weight:600; font-size:2.1rem; letter-spacing:.2px; }
+  .role { color:var(--muted); margin-top:6px; font-size:1.02rem; }
+  .intro { margin:26px 0 8px; max-width:640px; }
+  h2 { font-family:Georgia,'Times New Roman',serif; font-size:1.35rem; font-weight:600; margin:38px 0 14px; }
+  .facts { display:grid; grid-template-columns:150px 1fr; row-gap:10px; max-width:560px; }
+  .facts dt { color:var(--muted); }
+  .facts dd a { color:var(--ink); text-decoration:none; }
+  .facts dd a:hover { text-decoration:underline; }
+  .btn { display:inline-flex; align-items:center; gap:8px; margin-top:18px; padding:10px 18px; border:1px solid var(--ink); border-radius:8px; color:var(--ink); text-decoration:none; font-weight:600; font-size:.95rem; }
+  .btn:hover { background:var(--ink); color:#fff; }
+  .qrblock { display:flex; align-items:center; gap:18px; margin-top:22px; }
+  .qrblock a { flex-shrink:0; background:#fff; border-radius:8px; padding:10px; line-height:0; }
+  .qrblock img { width:104px; height:104px; }
+  .qrblock .cap { font-size:1.05rem; font-weight:600; color:var(--ink); }
+  .qrblock .cap small { display:block; color:var(--muted); font-weight:400; font-size:.85rem; margin-top:4px; }
+  .grid { display:grid; gap:14px; }
+  .grid.certs { grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); }
+  .grid.cards { grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); }
+  .tile { border:1px solid var(--line); border-radius:6px; background:#fff; padding:8px; cursor:pointer; display:flex; }
+  .certs .tile { aspect-ratio:4/3; }
+  .cards .tile { aspect-ratio:8/5; }
+  .tile img { width:100%; height:100%; object-fit:contain; }
+  .tile:focus, .tile:hover { outline:2px solid var(--ink); outline-offset:1px; }
+  .closing { margin-top:44px; color:var(--muted); font-size:.95rem; }
+  /* lightbox */
+  .lb { position:fixed; inset:0; background:rgba(60,55,50,.88); display:none; align-items:center; justify-content:center; z-index:50; flex-direction:column; }
+  .lb.open { display:flex; }
+  .lb img { max-width:92vw; max-height:82vh; box-shadow:0 8px 40px rgba(0,0,0,.5); background:#fff; }
+  .lb .count { color:#eee; margin-top:14px; font-size:.95rem; }
+  .lb .nav { position:absolute; top:50%; transform:translateY(-50%); background:none; border:none; color:#fff; font-size:2.6rem; cursor:pointer; padding:16px; line-height:1; }
+  .lb .prev { left:6px; } .lb .next { right:6px; }
+  .lb .close { position:absolute; top:14px; right:20px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer; line-height:1; }
+  @media (max-width:600px){ h1{font-size:1.6rem;} .facts{grid-template-columns:110px 1fr;} .grid.certs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));} .grid.cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));} .photo{width:100px;height:125px;} }
+  
+  .grid.cards{grid-template-columns:minmax(0,460px);} .cards .tile{aspect-ratio:auto;} .cards .tile img{height:auto;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <img class="photo" src="portrait.jpg" alt="Mohamed Zaki Abdel Razek, Senior HSE Supervisor">
+    <div>
+  <h1>Mohamed Zaki Abdel Razek</h1>
+  <div class="role">Senior HSE Supervisor, Monoufia, Egypt</div>
+    </div>
+  </div>
+  <p class="intro">Senior HSE supervisor with over 15 years of experience on construction and infrastructure projects across Egypt: roads, bridges, airports, power stations, refinery and water treatment. Tap any certificate below to view it full size.</p>
+
+  <h2>Contact</h2>
+  <dl class="facts">
+    <dt>Phone</dt><dd><a href="tel:+201275809804">+20 127 580 9804</a></dd>
+    <dt>Location</dt><dd>Monoufia, Egypt</dd>
+  </dl>
+  <a class="btn" href="https://wa.me/201275809804" target="_blank" rel="noopener">Chat on WhatsApp &#8599;</a>
+
+  <div class="qrblock">
+    <a href="verify.html" aria-label="Certificate verification page"><img src="qr_verification.png" alt="QR code opening the certificate verification page"></a>
+    <div class="cap" lang="ar" dir="rtl">امسح للتحقق من الشهادات<small lang="en" dir="ltr">Scan to check the certificate numbers</small></div>
+  </div>
+
+  <h2>Certificates</h2>
+  <div class="grid certs" id="certGrid"></div>
+
+  <h2>ID Cards</h2>
+  <div class="grid cards" id="cardGrid"></div>
+
+  <p class="closing">References and supporting documents available on request.</p>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-label="Certificate viewer">
+  <button class="close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="nav prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+  <img id="lbImg" alt="">
+  <button class="nav next" id="lbNext" aria-label="Next">&#8250;</button>
+  <div class="count" id="lbCount"></div>
+</div>
+
+<script>
+const CERTS = [
+  {src:'cert_01.jpg', alt:"General Industry Occupational Health and Safety, 30 hours (Safety Training & Consulting Center, Dec 2010)"},
+  {src:'cert_02.jpg', alt:"Construction Industry Occupational Health and Safety, 30 hours (Safety Training & Consulting Center, Dec 2010)"},
+  {src:'cert_03.jpg', alt:"Crane Safe Lifting and Rigging Operation, 10 hours (Dec 2010)"},
+  {src:'cert_05.jpg', alt:"Risk Assessment Course (Orascom Construction, Sep 2020)"},
+  {src:'cert_07.jpg', alt:"Rigging and Slinging Training (Petrolift, Feb 2020)"},
+  {src:'cert_04.jpg', alt:"Fire fighting training certificate (Civil Protection, Arabic)"},
+  {src:'cert_06.jpg', alt:"Civil Protection Administration certificate (Arabic)"},
+  {src:'cert_15.jpg', alt:"First aid training (Egyptian Red Crescent, Arabic)"},
+  {src:'cert_08.jpg', alt:"Share the Risk, Share the Risk webinar (NEBOSH / RoSPA, Apr 2023)"},
+  {src:'cert_09.jpg', alt:"Impact of Climate Change and Heat Stress on Occupational Health and Safety (ILO / NEBOSH, Apr 2024)"},
+  {src:'cert_10.jpg', alt:"Working at Heights Safely (HSE Corner, 2024)"},
+  {src:'cert_11.jpg', alt:"Certified Safety Professional (HSE Corner, 2024)"},
+  {src:'cert_19.jpg', alt:"Confined Space Safety (Alison)"},
+  {src:'cert_22.jpg', alt:"OSHA online training (certificate C-1004845, Jun 2024)"},
+  {src:'cert_30.jpg', alt:"Occupational Safety and Health from OSHA NASP (M3aarf, 2024)"},
+  {src:'cert_23.jpg', alt:"Accredited Occupational Health and Safety Diploma (M3aarf, 2024)"},
+  {src:'cert_21.jpg', alt:"Occupational Health (M3aarf, 2024)"},
+  {src:'cert_24.jpg', alt:"First Aid (M3aarf, 2024)"},
+  {src:'cert_25.jpg', alt:"Professional Safety, Occupational Safety (M3aarf, 2024)"},
+  {src:'cert_26.jpg', alt:"Mechanical Safety (M3aarf, 2024)"},
+  {src:'cert_27.jpg', alt:"Risk Assessment (M3aarf, 2024)"},
+  {src:'cert_28.jpg', alt:"Occupational Safety and Health (M3aarf, 2024)"},
+  {src:'cert_29.jpg', alt:"Occupational Safety and Health Abbreviations (M3aarf, 2024)"},
+  {src:'cert_31.jpg', alt:"Tips for Occupational Safety and Health in the Work Environment (M3aarf, 2024)"},
+  {src:'cert_14.jpg', alt:"HSE Award (Orascom Construction, KIMA Aswan, Jul 2019)"},
+  {src:'cert_18.jpg', alt:"HSE Award (Orascom Construction, Oct 2020)"},
+  {src:'cert_13.jpg', alt:"Certificate of Recognition (Orascom Construction, Cash Bank Center)"},
+  {src:'cert_12.jpg', alt:"Certificate of Appreciation (Tecnimont, KIMA Ammonia / Urea Plants, Aswan)"},
+  {src:'cert_16.jpg', alt:"Recognition of Safety Performance (ERC Refinery Project)"},
+  {src:'cert_17.jpg', alt:"Recognition of Safety Performance (ERC Refinery Project)"}
+];
+const CARDS = [
+  {src:'card_01.jpg', alt:'ID cards'}
+];
+const ITEMS = CERTS.concat(CARDS);
+function render(el, list, offset) {
+  list.forEach((it, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tile';
+    b.setAttribute('aria-label', it.alt + ', full screen');
+    const img = document.createElement('img');
+    img.src = it.src; img.alt = it.alt; img.loading = 'lazy';
+    b.appendChild(img);
+    b.addEventListener('click', () => open(offset + i));
+    el.appendChild(b);
+  });
+}
+render(document.getElementById('certGrid'), CERTS, 0);
+render(document.getElementById('cardGrid'), CARDS, CERTS.length);
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCount = document.getElementById('lbCount');
+let cur = 0;
+function open(i){ cur = i; show(); lb.classList.add('open'); document.body.style.overflow='hidden'; }
+function show(){ const it = ITEMS[cur]; lbImg.src = it.src; lbImg.alt = it.alt; lbCount.textContent = (cur+1) + ' of ' + ITEMS.length; }
+function close(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+function step(d){ cur = (cur + d + ITEMS.length) % ITEMS.length; show(); }
+document.getElementById('lbClose').addEventListener('click', close);
+document.getElementById('lbPrev').addEventListener('click', () => step(-1));
+document.getElementById('lbNext').addEventListener('click', () => step(1));
+lb.addEventListener('click', e => { if (e.target === lb) close(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') close();
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowRight') step(1);
+});
+</script>
+</body>
+</html>
