@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التحقق الرسمي من الشهادات - محمد زكي عبد الرازق</title>
+<meta name="description" content="Certificate numbers for Mohamed Zaki Abdel Razek, with links to the official check pages.">
+<style>
+  :root { --ink:#f2f0ec; --muted:#a39d94; --line:#2c2925; --bg:#000000; --card:#100f0e; --navy:#12355b; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; line-height:1.6; }
+  .wrap { max-width:760px; margin:0 auto; padding:44px 20px 64px; background:var(--card); min-height:100vh; box-shadow:0 0 0 1px var(--line); }
+  h1 { font-family:Georgia,'Times New Roman',serif; font-weight:600; font-size:1.7rem; letter-spacing:.2px; }
+  .sub { color:var(--muted); margin-top:6px; font-size:.98rem; }
+  h2 { font-family:Georgia,'Times New Roman',serif; font-size:1.25rem; font-weight:600; margin:34px 0 12px; padding-top:22px; border-top:1px solid var(--line); }
+  h2:first-of-type { border-top:none; padding-top:0; margin-top:28px; }
+  .note { margin:0 0 18px; font-size:1rem; line-height:1.8; }
+  .note b { color:#fff; }
+  .official { display:block; text-align:center; margin:0 0 22px; padding:14px 20px; background:var(--navy); color:#fff; text-decoration:none; font-weight:700; font-size:1.08rem; border-radius:8px; }
+  .official:hover { background:#0f2c4b; }
+  .official small { display:block; font-weight:400; font-size:.82rem; color:#c8d6e4; margin-top:3px; direction:ltr; }
+  .row { display:flex; align-items:center; gap:14px; background:#fff; border:1px solid #ddd; border-radius:8px; padding:12px 16px; margin-bottom:10px; }
+  .row .info { flex:1; min-width:0; }
+  .row .num { font-family:ui-monospace,Consolas,monospace; font-weight:700; color:var(--navy); font-size:1.05rem; direction:ltr; text-align:left; }
+  .row .title { color:#555; font-size:.85rem; direction:ltr; text-align:left; }
+  .copy { flex-shrink:0; border:1.5px solid var(--navy); background:#fff; color:var(--navy); font-weight:700; font-size:.9rem; padding:8px 16px; border-radius:7px; cursor:pointer; min-width:74px; }
+  .copy:hover { background:var(--navy); color:#fff; }
+  .copy.done { background:#1c7c3c; border-color:#1c7c3c; color:#fff; }
+  .back { display:inline-block; margin-top:26px; color:var(--muted); text-decoration:none; font-size:.92rem; }
+  .back:hover { color:var(--ink); text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>التحقق الرسمي من الشهادات</h1>
+  <p class="sub">محمد زكي عبد الرازق &middot; Mohamed Zaki Abdel Razek</p>
+
+  <h2>شهادات منصة معارف (M3aarf) &lrm;(2024)&rlm;</h2>
+  <p class="note">لفحص أي شهادة: <b>انسخ الرقم</b> من القايمة تحت، بعدين <b>افتح صفحة الفحص الرسمية</b> بتاعة معارف والصق الرقم في خانة البحث. كمان على كل شهادة QR للتحقق.</p>
+  <a class="official" href="https://www.m3aarf.com/certified/check" target="_blank" rel="noopener">
+    فتح صفحة الفحص الرسمية &#8599;
+    <small>m3aarf.com &mdash; Certificate Check</small>
+  </a>
+  <div class="list" id="m3List"></div>
+
+  <h2>شهادات أخرى (مرجع فقط)</h2>
+  <p class="note">شهادات مفيهاش صفحة تحقق أونلاين، والرقم هنا للمرجع فقط.</p>
+  <div class="list" id="otherList"></div>
+
+  <a class="back" href="index.html">&#8592; العودة للصفحة الرئيسية</a>
+</div>
+<script>
+const M3 = [{"num": "17404453672", "title": "Accredited Occupational Health and Safety Diploma"}, {"num": "17404452776", "title": "Occupational Health"}, {"num": "17404455199", "title": "First Aid"}, {"num": "17404455094", "title": "Professional Safety, Occupational Safety"}, {"num": "17404451958", "title": "Mechanical Safety"}, {"num": "17404457088", "title": "Risk Assessment"}, {"num": "17404455069", "title": "Occupational Safety and Health"}, {"num": "17404459813", "title": "Occupational Safety and Health Abbreviations"}, {"num": "17404455222", "title": "Occupational Safety and Health from OSHA NASP"}, {"num": "17404459833", "title": "Tips for Occupational Safety and Health in the Work Environment"}];
+const OTHER = [{"num": "C-1004845", "title": "OSHA online training, completed 12 Jun 2024, certificate No."}];
+function build(el, items) {
+  items.forEach(c => {
+    const row = document.createElement('div'); row.className = 'row';
+    const info = document.createElement('div'); info.className = 'info';
+    const num = document.createElement('div'); num.className = 'num'; num.textContent = c.num;
+    const title = document.createElement('div'); title.className = 'title'; title.textContent = c.title;
+    info.appendChild(num); info.appendChild(title);
+    const btn = document.createElement('button'); btn.className = 'copy'; btn.type = 'button'; btn.textContent = 'نسخ';
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(c.num); }
+      catch(e) {
+        const ta = document.createElement('textarea'); ta.value = c.num; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      btn.textContent = 'تم النسخ ✓'; btn.classList.add('done');
+      setTimeout(() => { btn.textContent = 'نسخ'; btn.classList.remove('done'); }, 1600);
+    });
+    row.appendChild(info); row.appendChild(btn);
+    el.appendChild(row);
+  });
+}
+build(document.getElementById('m3List'), M3);
+build(document.getElementById('otherList'), OTHER);
+</script>
+</body>
+</html>
